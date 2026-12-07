@@ -1,6 +1,6 @@
 ---
 owner: maintainers
-last_reviewed: 2026-09-28
+last_reviewed: 2026-12-07
 applicable_version: 0.26.0
 tier: 1
 title: Authority at Commitment
@@ -122,3 +122,7 @@ This is an informative semantic projection, not a TIS wire contract. TIS owns po
 ## Authority boundaries
 
 TSMM owns the canonical semantic distinctions and invariants. It does not define registry query syntax, A2A message types, negotiation sequencing, cryptographic proof construction, settlement, runtime retry/budget policy or reputation scoring.
+
+## Bilateral composition assessment
+
+The [bilateral commitment model assessment](bilateral-commitment-assessment.md) examines independent authority chains, common terms, observed effects and TIS projection limits without changing the canonical model.
