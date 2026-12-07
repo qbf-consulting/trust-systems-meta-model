@@ -4,6 +4,7 @@ last_reviewed: 2026-12-07
 applicable_version: 0.26.0
 tier: 2
 title: Bilateral Commitment Model Assessment
+permalink: /bilateral-commitment-assessment.html
 parent: Documentation
 ---
 
