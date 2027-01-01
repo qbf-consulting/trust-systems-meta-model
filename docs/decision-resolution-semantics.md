@@ -131,13 +131,13 @@ The upstream project remains independent and authoritative for its own terminolo
 
 The 2026.3 release receipt and its pinned qualification path remain unchanged.
 `make decision-resolution-successor` (also invoked by `make candidate-check`)
-qualifies the proposed TIS #34 and TGA #34 corrections against exact source
+qualifies the accepted TIS #34 and TGA #34 corrections against exact source
 commits. It checks the consumer's vendored bytes against TIS, requires format
 handlers, and verifies both portable schema validity and chronology before an
 affirmative classification. An always-resolved mutant must fail the negative
 cases. Evidence is written separately to
 `artifacts/e2e/decision-resolution-successor/qualification.json`.
 
-The proposed pins are review inputs, not a released compatibility baseline.
-Adoption depends on the component owners accepting the conformance tightening;
-a successful run does not establish authoritative history or permission to act.
+The pins are accepted component main revisions, not a released compatibility
+baseline. A successful run does not establish authoritative history or permission
+to act.

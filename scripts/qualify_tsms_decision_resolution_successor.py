@@ -11,8 +11,8 @@ from jsonschema import Draft7Validator, FormatChecker
 from qualify_tsms_decision_resolution import ROOT, TSMM_REPO, TIS_REPO, TGA_REPO, fetch
 
 TSMM_COMMIT = "0a59c2d5d5c89f2f4413c7f1aac45d907bf46530"
-TIS_COMMIT = "45f652de3e655bb1528e7b9416f5a269c7e4753b"
-TGA_COMMIT = "ea5e753065e924331c3c8bebc6d1542645781abd"
+TIS_COMMIT = "6af29d5e4343119e0133155c28f1c985a69df1f3"
+TGA_COMMIT = "eb810384c03b86e55ea37352aa3e63f7a1138944"
 OUTPUT = ROOT / "artifacts/e2e/decision-resolution-successor/qualification.json"
 
 
@@ -98,7 +98,7 @@ def evaluate():
                 status="pass" if mutant_rejected and all(r["status"] == "pass" for r in results) else "fail",
                 pins={"tsmm": TSMM_COMMIT, "tis": TIS_COMMIT, "tga": TGA_COMMIT},
                 cases=results, alwaysResolvedMutantRejected=mutant_rejected,
-                nonClaims=["Proposed source revisions, not released or independently certified.",
+                nonClaims=["Accepted component source revisions, not a released stack or independently certified.",
                            "Chronology and schema validity do not authenticate history or authorize effects."],
                 executedAt=datetime.datetime.now(datetime.timezone.utc).isoformat())
 
