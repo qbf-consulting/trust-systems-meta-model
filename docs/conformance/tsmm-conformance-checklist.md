@@ -1,6 +1,6 @@
 ---
 owner: maintainers
-last_reviewed: 2026-05-05
+last_reviewed: 2027-01-01
 applicable_version: 0.24.0
 tier: 1
 title: TSMM Conformance Self-Assessment Checklist
@@ -15,7 +15,22 @@ grand_parent: Documentation
 
 This checklist provides a structured self-assessment tool for implementations claiming conformance with a TSMM profile. It translates the normative requirements in the three profile documents into a concrete yes/no review format.
 
-For each item, mark the result as **Yes**, **No**, or **N/A with justification**. A conformant implementation must satisfy all required items at the target profile tier and all tiers below it.
+The profile requirement tables are authoritative for the base tiers. This
+checklist repeats their stable IDs, obligation text and applicability for
+self-assessment; the repository gate checks that they agree.
+
+For each item, record **Yes**, **No**, or **N/A** with an evidence reference
+or a documented justification tied to inspectable implementation scope.
+Unknown or missing evidence is not Yes or N/A. A tier claim requires all
+applicable obligations at that tier and every inherited tier to be met.
+N/A can satisfy only an expressly conditional item when evidence establishes
+that its applicability condition is false. It cannot satisfy a mandatory
+item, replace missing evidence, or waive a failed check. Where an extension
+item explicitly limits its scope, the same rule applies.
+
+This is a manual self-assessment of an implementation, not an independently
+validated or automatically certified result. Repository tests check the
+consistency of this checklist, not whether an adopter's evidence is sufficient.
 
 ---
 
@@ -23,17 +38,17 @@ For each item, mark the result as **Yes**, **No**, or **N/A with justification**
 
 Reference: `docs/conformance/tsmm-profile-minimal.md`
 
-| # | Requirement | Satisfied? | Notes |
-|---|---|---|---|
-| M-1 | At least one entity with a defined type and identifier is present | | |
-| M-2 | At least one role is attached to an entity | | |
-| M-3 | At least one bounded authority is linked to a role | | |
-| M-4 | At least one policy governing a trust decision is defined | | |
-| M-5 | At least one trust decision with a defined outcome is present | | |
-| M-6 | At least one effect is linked from the trust decision | | |
-| M-7 | All JSON instances validate against the applicable TSMM schema without errors | | |
+| ID | Requirement | Applicability | Assessment | Result | Evidence / notes |
+|---|---|---|---|---|---|
+| M-1 | At least one actor entity with a defined type and identifier is present | Required | Manual evidence review | | |
+| M-2 | At least one role is attached to an entity | Required | Manual evidence review | | |
+| M-3 | At least one bounded authority is linked to the actor’s role | Required | Manual evidence review | | |
+| M-4 | At least one policy governing a trust decision is defined | Required | Manual evidence review | | |
+| M-5 | At least one trust decision with a defined outcome is present | Required | Manual evidence review | | |
+| M-6 | At least one effect is linked from the trust decision | Required | Manual evidence review | | |
+| M-7 | All JSON instances validate against the applicable TSMM schema without errors | Only if the implementation uses TSMM JSON instances | Manual; validate actual JSON instances against applicable schema | | |
 
-**Minimal Profile outcome:** All M-1 through M-7 items satisfied = Minimal Profile conformant.
+**Minimal Profile outcome:** All applicable M-1 through M-7 items satisfied (M-7 requires evidence of non-applicability if no TSMM JSON instances are used) = Minimal Profile conformant.
 
 ---
 
@@ -43,18 +58,19 @@ Reference: `docs/conformance/tsmm-profile-operational.md`
 
 *Requires Minimal Profile baseline. Complete Tier 1 before proceeding.*
 
-| # | Requirement | Satisfied? | Notes |
-|---|---|---|---|
-| O-1 | All Minimal Profile items are satisfied | | |
-| O-2 | A governance context is defined and linked to at least one policy | | |
-| O-3 | At least one profile with associated requirements is defined | | |
-| O-4 | Lifecycle events are defined for at least suspension, revocation, or expiry for applicable entities or artifacts | | |
-| O-5 | At least one verification process is defined with a method and result | | |
-| O-6 | At least one threat or failure mode relevant to the system is documented | | |
-| O-7 | Trust decisions reference the policies that produced them | | |
-| O-8 | Effects are differentiated (i.e., the system distinguishes allow, deny, downgrade, or route as appropriate to the use case) | | |
+| ID | Requirement | Applicability | Assessment | Result | Evidence / notes |
+|---|---|---|---|---|---|
+| O-1 | All Minimal Profile items are satisfied | Required | Manual evidence review | | |
+| O-2 | A governance context is defined and linked to at least one policy | Required | Manual evidence review | | |
+| O-3 | At least one profile with associated requirements is defined | Required | Manual evidence review | | |
+| O-4 | Lifecycle events are defined for at least suspension, revocation, or expiry for applicable entities or artifacts | Required | Manual evidence review | | |
+| O-5 | At least one verification process is defined with a method and result | Required | Manual evidence review | | |
+| O-6 | At least one threat or failure mode relevant to the system is documented | Required | Manual evidence review | | |
+| O-7 | Trust decisions reference the policies that produced them | Required | Manual evidence review | | |
+| O-8 | Effects are differentiated (i.e., the system distinguishes allow, deny, downgrade, or route as appropriate to the use case) | Required | Manual evidence review | | |
+| O-9 | A discoverable publication pattern exists for trust-relevant system state, profile references, or evaluation outputs | Required | Manual evidence review | | |
 
-**Operational Profile outcome:** All O-1 through O-8 items satisfied = Operational Profile conformant.
+**Operational Profile outcome:** All O-1 through O-9 items satisfied = Operational Profile conformant.
 
 ---
 
@@ -64,15 +80,15 @@ Reference: `docs/conformance/tsmm-profile-assured.md`
 
 *Requires Operational Profile baseline. Complete Tier 2 before proceeding.*
 
-| # | Requirement | Satisfied? | Notes |
-|---|---|---|---|
-| A-1 | All Operational Profile items are satisfied | | |
-| A-2 | An evidence package is present and linked to at least one requirement, control, or claim | | |
-| A-3 | At least one structured assessment is defined with a method and a result | | |
-| A-4 | Verification inputs and outcomes are traceable to specific trust decisions | | |
-| A-5 | Controls are explicitly mapped to threat classes or failure modes | | |
-| A-6 | A human review, remediation, or exception escalation path is defined | | |
-| A-7 | Evidence is sufficient to reproduce or audit the assessment result without relying solely on declarative claims | | |
+| ID | Requirement | Applicability | Assessment | Result | Evidence / notes |
+|---|---|---|---|---|---|
+| A-1 | All Operational Profile items are satisfied | Required | Manual evidence review | | |
+| A-2 | An evidence package is present and linked to at least one requirement, control, or claim | Required | Manual evidence review | | |
+| A-3 | At least one structured assessment is defined with a method and a result | Required | Manual evidence review | | |
+| A-4 | Verification inputs and outcomes are traceable to specific trust decisions | Required | Manual evidence review | | |
+| A-5 | Controls are explicitly mapped to threat classes or failure modes | Required | Manual evidence review | | |
+| A-6 | A human review, remediation, or exception escalation path is defined | Required | Manual evidence review | | |
+| A-7 | Evidence is sufficient to reproduce or audit the assessment result without relying solely on declarative claims | Required | Manual evidence review | | |
 
 **Assured Profile outcome:** All A-1 through A-7 items satisfied = Assured Profile conformant.
 
@@ -188,12 +204,31 @@ For agentic system implementations, also read `docs/model/agentic-authz-analysis
 
 ---
 
+## Reassessment and examples
+
+The Operational profile always required publication. O-9 makes that
+obligation visible in the checklist; A-7 makes the existing checklist
+obligation explicit in the Assured profile. M-7, O-7 and O-8 are also
+retained in the profile tables rather than silently removed. Existing
+self-assessments must be reassessed against the aligned requirements before
+asserting conformance to this revised Candidate contract. Historical
+published claims remain historical, not automatically upgraded.
+
+- All Minimal obligations supported, no TSMM JSON instances used with
+  documented scope evidence: M-7 may be N/A.
+- All other Operational obligations supported but no discoverable publication
+  surface: Operational is not established (O-9 fails).
+- All Operational obligations supported, including O-9, but only declarative
+  evidence for an Assured assessment: Assured is not established (A-7 fails).
+- Every applicable Assured and inherited obligation supported by inspectable
+  evidence: eligible for a positive self-assessment, not certification.
+
 ## How to use this checklist
 
 1. Identify the target conformance profile (Minimal, Operational, or Assured).
 2. Complete all checklist items at the target tier and all tiers below it.
 3. Complete extension checklists for any extensions in scope.
-4. Document any No or N/A responses with a justification. A No response is a gap that must be remediated before claiming conformance at that tier.
+4. Document results and evidence. A No, missing evidence, or unsupported N/A is a gap that blocks a positive tier claim. Only explicitly conditional requirements may be marked N/A, supported by evidence that the condition is false.
 5. Retain the completed checklist as part of the implementation evidence package.
 
 This checklist is a self-assessment tool. It does not constitute third-party certification or independent assurance.

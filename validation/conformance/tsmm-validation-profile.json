@@ -1,6 +1,6 @@
 {
   "profileId": "tsmm.validation.profile.main",
-  "label": "TSMM validation profile for main-branch increments",
+  "label": "TSMM lightweight structural validation subset",
   "requiredChecks": [
     "schema/example validation",
     "schema coverage validation",
@@ -16,6 +16,6 @@
     "scripts/check_docs.py"
   ],
   "notes": [
-    "This profile is lightweight. It verifies structural integrity and representative examples without claiming external certification."
+    "This inventory is a structural subset, not the complete Candidate gate. The authoritative ordered repository checks are defined in scripts/validate_all.py; make candidate-check additionally runs Mermaid validation and writes Candidate evidence. This subset does not establish external or tier conformance."
   ]
 }

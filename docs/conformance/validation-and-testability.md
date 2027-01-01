@@ -1,6 +1,6 @@
 ---
 owner: maintainers
-last_reviewed: 2026-05-05
+last_reviewed: 2027-01-01
 applicable_version: 0.24.0
 tier: 1
 title: Validation and Testability
@@ -17,32 +17,34 @@ Binding and graph validation discover published artifacts from the repository ca
 
 TSMM should be testable as a model, not only readable as documentation. The current validation layer is intentionally lightweight, but it is designed to catch structural drift before it turns into interpretive drift.
 
-## Validation surfaces
+## Validation entry points and evidence
 
-The repository now validates six surfaces:
+Run `python -m pip install -r requirements-dev.txt` before validation.
 
-1. core and extension examples against their schemas
-2. schema coverage so examples exercise modeled properties
-3. ecosystem bindings against the binding schema
-4. binding constraint sets against the constraint-set schema
-5. representative valid and invalid test vectors
-6. YAML-based authority, delegation, lifecycle, assurance, and interoperability artifacts
+| Command | Scope | Evidence |
+|---|---|---|
+| `make validate` | Full repository checks in `scripts/validate_all.py` | `artifacts/validation/latest.json` |
+| `make candidate-check` | Full repository checks, Mermaid validation, Candidate evidence writer | `artifacts/validation/latest.json` and `artifacts/candidate/candidate-readiness.json` |
+| TSMS release qualification | Exact pinned components and release-specific evidence | Release receipt and qualification artifacts |
 
-## Validation tree
+The ordered `checks` list in `scripts/validate_all.py` is the authoritative
+inventory for the repository runner. It stops at the first failing check.
+The report records executed checks only; a failed or incomplete run is not
+Candidate readiness. Do not use the smaller structural profile to infer
+that all checks ran.
 
-- `validation/schemas/tsmm-binding-constraints.schema.json`
-- `validation/test_vectors/valid/`
-- `validation/test_vectors/invalid/`
-- `validation/conformance/tsmm-validation-profile.json`
+The current runner includes examples, bindings, test vectors, YAML models,
+graphs, registry, documentation, schema coverage, governance, portfolio
+relationships, semantic projections, external conformance profile integrity
+and its regression tests, tier-conformance document parity, TSMS baseline, drift and lineage, end-to-end and
+renewal transactions, composite-authority lifecycle, temporal composition,
+decision resolution, historical and successor qualification, and version
+consistency. Consult the runner for the precise check IDs and commands.
 
-## Validation scripts
-
-- `python scripts/validate_examples.py`
-- `python scripts/check_schema_coverage.py`
-- `python scripts/validate_bindings.py`
-- `python scripts/validate_test_vectors.py`
-- `python scripts/check_docs.py`
-- `python scripts/validate_yaml_models.py`
+`validation/conformance/tsmm-validation-profile.json` records the lightweight
+structural subset only. It is not the Candidate gate or a tier-conformance
+coverage map. Neither repository validation nor pinned stack qualification
+independently evaluates an external adopter's conformance claim.
 
 ## Design intent
 
