@@ -1,6 +1,6 @@
 ---
 owner: maintainers
-last_reviewed: 2026-09-14
+last_reviewed: 2027-01-01
 applicable_version: 0.24.0
 tier: 1
 title: External Conformance Programme
@@ -34,6 +34,19 @@ External conformance uses four bounded dispositions:
 - `INDETERMINATE`: evidence needed to evaluate at least one required requirement is unavailable or cannot be validated.
 
 `PARTIAL` and `INDETERMINATE` MUST NOT be interpreted as `PASS`.
+
+## Profile integrity and compatibility
+
+The current external core profile, `tsmm-external-conformance-core-2026.1` version
+`1.0.0`, is bound to TSMM `0.24.0`. A newer repository release does not
+implicitly change the profile's semantic baseline. The candidate gate checks
+the published core requirements (including requiredness and claim meaning),
+authority boundaries, dispositions and fail-safe invariants against a protected
+canonical projection. An intentional change to that core requires a governed
+profile version and migration disposition. Optional extensions must have
+distinct IDs and semantic identifiers and cannot redefine the protected core.
+A consumer must establish support for any extension before evaluating it; a
+profile-integrity check does not certify an adopter or its evidence.
 
 ## First pressure test
 
