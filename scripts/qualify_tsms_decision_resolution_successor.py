@@ -10,8 +10,8 @@ import tempfile
 from jsonschema import Draft7Validator, FormatChecker
 from qualify_tsms_decision_resolution import ROOT, TSMM_REPO, TIS_REPO, TGA_REPO, fetch
 
-TSMM_COMMIT = "0a59c2d5d5c89f2f4413c7f1aac45d907bf46530"
-TIS_COMMIT = "6af29d5e4343119e0133155c28f1c985a69df1f3"
+TSMM_COMMIT = "b973eaae84cadf9e21d9d3b9a562bf6d72378572"
+TIS_COMMIT = "1c368bbd2907bda61247d64be465b67853798c2b"
 TGA_COMMIT = "eb810384c03b86e55ea37352aa3e63f7a1138944"
 OUTPUT = ROOT / "artifacts/e2e/decision-resolution-successor/qualification.json"
 
