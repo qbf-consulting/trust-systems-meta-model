@@ -2,7 +2,7 @@
 """Qualify the proposed successor; never overwrite the 2026.3 receipt."""
 import copy
 import datetime
-import importlib
+import importlib.util
 import json
 import pathlib
 import sys
@@ -12,7 +12,7 @@ from qualify_tsms_decision_resolution import ROOT, TSMM_REPO, TIS_REPO, TGA_REPO
 
 TSMM_COMMIT = "0a59c2d5d5c89f2f4413c7f1aac45d907bf46530"
 TIS_COMMIT = "45f652de3e655bb1528e7b9416f5a269c7e4753b"
-TGA_COMMIT = "40bc2c49d006784195d7c3fe4829ce51da4cd4d1"
+TGA_COMMIT = "ea5e753065e924331c3c8bebc6d1542645781abd"
 OUTPUT = ROOT / "artifacts/e2e/decision-resolution-successor/qualification.json"
 
 
@@ -86,17 +86,13 @@ def evaluate():
             file.write_text(fetch(TGA_REPO, TGA_COMMIT, path), encoding="utf-8")
         if (root / inputs[0]).read_bytes() != schema.encode() or (root / inputs[1]).read_bytes() != chronology.encode():
             raise ValueError("consumer inputs differ from authoritative TIS pins")
-        sys.path.insert(0, str(root / "scripts"))
-        try:
-            consumer = importlib.import_module("validate_decision_resolution_consumer")
-            fixtures = json.loads((root / inputs[3]).read_text())
-            consumer.falsify(fixtures["resolved"], fixtures["unresolved"])
-            results = qualify(validator, consumer.chronology_valid, consumer.consume, fixtures)
-            mutant = qualify(validator, consumer.chronology_valid, lambda _: "resolved", fixtures)
-        finally:
-            sys.path.pop(0)
-            for module in ("validate_decision_resolution_consumer", "decision_resolution_chronology"):
-                sys.modules.pop(module, None)
+        spec = importlib.util.spec_from_file_location("pinned_tga_successor", root / inputs[2])
+        consumer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(consumer)
+        fixtures = json.loads((root / inputs[3]).read_text())
+        consumer.falsify(fixtures["resolved"], fixtures["unresolved"])
+        results = qualify(validator, consumer.chronology_valid, consumer.consume, fixtures)
+        mutant = qualify(validator, consumer.chronology_valid, lambda _: "resolved", fixtures)
     mutant_rejected = all(row["status"] == "fail" for row in mutant if row["expected"] != "resolved")
     return dict(profile="decision-resolution-successor-proposal",
                 status="pass" if mutant_rejected and all(r["status"] == "pass" for r in results) else "fail",
